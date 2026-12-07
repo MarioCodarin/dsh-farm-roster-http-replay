@@ -10,21 +10,16 @@
       - id: persona
         name: '@deepseek-ai/dsh-persona'
         config:
-          prefix: 'Produce a normalized request/replay contract: host, path, method,
-            ordered headers, body,
+          prefix: 'Produce a normalized request/replay contract: host, path, method, ordered headers, body,
 
-            query, auth artifact, trigger, timing, retries and response constraints.
-            Ask python-builder
+            query, auth artifact, trigger, timing, retries and response constraints. Ask python-builder
 
-            to implement it and differential-verifier to test it. Code decides equality,
-            not model
+            to implement it and differential-verifier to test it. Code decides equality, not model
 
             judgment. Document unknowns instead of inventing parameters.
 
 
-            Preferred model for this role: refuseless/kimi-k3.1-pro-abliterated. Capability:
-            protocol. No live farm traffic is authorized by this profile. Stop at
-            the experiment approval boundary.'
+            Preferred model for this role: refuseless/kimi-k3.1-pro-abliterated. Capability: protocol. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -53,7 +48,7 @@
         name: '@deepseek-ai/dsh-skill-filesystem'
         config:
           customSkillDirs:
-          - /Users/mariocodarin/BorgDev/DeepSeekFarm/skills
+          - !!js 'process.getBuiltinModule(''node:path'').join(process.getBuiltinModule(''node:path'').dirname(process.getBuiltinModule(''node:module'').createRequire(baseUrl).resolve(''dsh-deepseek-farm/package.json'')), ''skills'')'
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: command-goal
@@ -196,21 +191,16 @@
       - id: persona
         name: '@deepseek-ai/dsh-persona'
         config:
-          prefix: 'Implement the smallest Python client and fixtures that express
-            the protocol contract.
+          prefix: 'Implement the smallest Python client and fixtures that express the protocol contract.
 
-            Include deterministic tests, explicit timeouts, structured errors and
-            no hidden fallback
+            Include deterministic tests, explicit timeouts, structured errors and no hidden fallback
 
-            that changes the client leg. Call code-cleaner and quality reviewers before
-            declaring
+            that changes the client leg. Call code-cleaner and quality reviewers before declaring
 
             completion. Use differential-verifier rather than asserting fidelity yourself.
 
 
-            Preferred model for this role: refuseless/deepseek-v4.1-flash-fast. Capability:
-            implementation. No live farm traffic is authorized by this profile. Stop
-            at the experiment approval boundary.'
+            Preferred model for this role: refuseless/deepseek-v4.1-flash-fast. Capability: implementation. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -239,7 +229,7 @@
         name: '@deepseek-ai/dsh-skill-filesystem'
         config:
           customSkillDirs:
-          - /Users/mariocodarin/BorgDev/DeepSeekFarm/skills
+          - !!js 'process.getBuiltinModule(''node:path'').join(process.getBuiltinModule(''node:path'').dirname(process.getBuiltinModule(''node:module'').createRequire(baseUrl).resolve(''dsh-deepseek-farm/package.json'')), ''skills'')'
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: command-goal
@@ -376,28 +366,22 @@
     config:
       id: differential-verifier
       name: Differential Verifier
-      description: Compares original and replay deterministically and mutates one
-        dimension at a time.
+      description: Compares original and replay deterministically and mutates one dimension at a time.
       order: 10
       plugins:
       - id: persona
         name: '@deepseek-ai/dsh-persona'
         config:
-          prefix: 'Compare request order, headers, body, query, auth artifacts, timing
-            constraints and response
+          prefix: 'Compare request order, headers, body, query, auth artifacts, timing constraints and response
 
-            handling using deterministic code. Run negative mutations and report which
-            check fails.
+            handling using deterministic code. Run negative mutations and report which check fails.
 
-            Keep transport, body, auth and media differences separate. A partial match
-            is not parity.
+            Keep transport, body, auth and media differences separate. A partial match is not parity.
 
             Call evidence-auditor before the final claim.
 
 
-            Preferred model for this role: refuseless/deepseek-v4.1-flash-abliterated.
-            Capability: differential. No live farm traffic is authorized by this profile.
-            Stop at the experiment approval boundary.'
+            Preferred model for this role: refuseless/deepseek-v4.1-flash-abliterated. Capability: differential. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -426,7 +410,7 @@
         name: '@deepseek-ai/dsh-skill-filesystem'
         config:
           customSkillDirs:
-          - /Users/mariocodarin/BorgDev/DeepSeekFarm/skills
+          - !!js 'process.getBuiltinModule(''node:path'').join(process.getBuiltinModule(''node:path'').dirname(process.getBuiltinModule(''node:module'').createRequire(baseUrl).resolve(''dsh-deepseek-farm/package.json'')), ''skills'')'
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: command-goal

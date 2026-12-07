@@ -7,10 +7,14 @@ This roster pack owns the `http-replay` agent family. Every preset keeps peer de
 ## Install
 
 ```sh
-dsh plugin --profile <profile> add ./farm-roster-http-replay
+# from a standalone clone of this package
+dsh plugin --profile <profile> add .
+
+# from the monorepo root
+dsh plugin --profile <profile> add ./plugins/farm-roster-http-replay
 ```
 
-Or link it from this checkout and list `dsh-farm-roster-http-replay` in `dsh.profile.bundles`.
+Roster packages also require `dsh-deepseek-farm` in the same profile.
 
 ## Generated files
 
